@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+*{margin:0; padding:0; box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif; background:#F2EFE9; overflow-x:hidden;}
+
+/* NAV */
+.nav{position:fixed; top:0; left:0; width:100%; height:52px; background:#1C3144; z-index:1000;}
+.nav-box{width:100%; height:52px; padding:0 140px; display:flex; justify-content:space-between; align-items:center;}
+.nav-logo{font-size:20px; font-weight:800; color:white; text-decoration:none; letter-spacing:0.04em;}
+.nav-links{list-style:none; display:flex; gap:36px;}
+.nav-links a{font-size:11px; font-weight:500; color:rgba(245,242,236,0.75); text-decoration:none; letter-spacing:0.08em; text-transform:uppercase;}
+.nav-links a:hover{color:#F5F2EC;}
+.nav-links li:last-child a{color:#C8A96E; font-weight:700;}
+
+/* PAGE 1 - HERO */
+.hero{position:relative; height:100vh; padding-top:52px; overflow:hidden; background-image:url('opening.jpg'); background-size:cover; background-position:center;}
+.hero-overlay{position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(to right, rgba(10,20,30,0.75) 40%, rgba(10,20,30,0.2) 100%); z-index:1;}
+.hero-text{position:absolute; top:50%; left:140px; transform:translateY(-52%); z-index:10;}
+.hero-eyebrow{font-size:11px; font-weight:500; color:#C8A96E; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:18px;}
+.hero-text h1{font-size:172px; font-weight:900; color:#F2EFE9; letter-spacing:-0.05em; line-height:0.83; margin-bottom:14px;}
+.hero-text h2{font-size:44px; font-weight:300; color:rgba(242,239,233,0.85); line-height:1.15; margin-bottom:160px; font-style:italic;}
+.hero-text p{font-size:15px; font-weight:400; color:rgba(242,239,233,0.65); max-width:420px; line-height:1.65;}
+.hero-img{position:absolute; right:0; top:52px; bottom:0; width:62%; z-index:5;}
+.hero-img img{position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:60% center;}
+.hero-badge{position:absolute; bottom:60px; left:140px; z-index:10; display:flex; align-items:center; gap:10px;}
+.hero-badge span{font-size:10px; font-weight:700; color:#C8A96E; letter-spacing:0.14em; text-transform:uppercase;}
+.hero-badge::before{display:none;}
+
+/* PAGE 2 - OVERVIEW */
+#overview{position:relative; height:100vh; background:#F2EFE9; overflow:hidden; scroll-margin-top:52px;}
+.ov-text{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; z-index:10; width:100%;}
+.ov-text p.line1{font-size:13px; font-weight:500; color:#C8A96E; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:20px;}
+.ov-text p.line2{font-size:52px; font-weight:300; color:#2E4A60; font-style:italic; margin-bottom:6px;}
+.ov-text p.line3{font-size:108px; font-weight:900; color:#0F1E2B; letter-spacing:-0.05em; line-height:0.92; margin-bottom:52px;}
+.ov-text p.desc{font-size:16px; font-weight:400; color:#6B6459; line-height:1.7; max-width:520px; margin:0 auto;}
+.boot-kiri{position:absolute; bottom:0; left:-8%; width:48%; z-index:1;}
+.boot-kanan{position:absolute; bottom:0; right:-8%; width:48%; z-index:1;}
+
+/* PAGE 3 - TECHNOLOGY */
+#technology{position:relative; height:100vh; background:#F2EFE9; overflow:hidden; scroll-margin-top:52px;}
+.tech-img{position:absolute; top:50%; left:140px; transform:translateY(-50%); width:48%; z-index:5;}
+.tech-img img{width:100%; height:auto;}
+.tech-text{position:absolute; top:50%; right:140px; transform:translateY(-50%); z-index:10;}
+.tech-text p.label{font-size:11px; font-weight:500; color:#C8A96E; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:12px;}
+.tech-text p.line1{font-size:52px; font-weight:300; color:#2E4A60; line-height:1.1; font-style:italic;}
+.tech-text p.line2{font-size:120px; font-weight:900; color:#0F1E2B; line-height:0.88; letter-spacing:-0.04em;}
+.tech-bottom{position:absolute; bottom:10%; left:0; width:100%; text-align:center; z-index:10;}
+.tech-bottom p.main{font-size:20px; font-weight:300; color:#2E4A60; margin-bottom:10px; font-style:italic;}
+.tech-bottom p.sub{font-size:11px; font-weight:500; color:#C8A96E; letter-spacing:0.14em; text-transform:uppercase;}
+
+/* PAGE 4 - TECHNOLOGY DETAIL */
+#technology-detail{position:relative; height:100vh; background:#F2EFE9; overflow:hidden; scroll-margin-top:52px;}
+.td-header{position:absolute; top:48px; right:140px; font-size:11px; font-weight:500; color:#C8A96E; letter-spacing:0.18em; text-transform:uppercase;}
+.td-img{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); height:80vh; z-index:1;}
+.callout{position:absolute; z-index:10;}
+.callout h3{font-size:20px; font-weight:700; color:#2E4A60; margin-bottom:5px;}
+.callout p{font-size:13px; color:#6B6459; max-width:200px; line-height:1.5; font-weight:400;}
+.c-line{position:absolute; height:1px; background:#C8A96E; opacity:0.6;}
+.c1{top:18%; left:8%;}
+.c1 .c-line{width:180px; top:14px; right:-190px;}
+.c2{bottom:22%; left:5%;}
+.c2 .c-line{width:180px; top:14px; right:-190px;}
+.c3{top:42%; right:6%;}
+.c3 .c-line{width:180px; top:14px; left:-190px;}
+
+/* PAGE 5 - PERFORMANCE */
+#performance{background:#F2EFE9; padding:80px 0 100px 0; scroll-margin-top:52px;}
+.perf-eyebrow{font-size:11px; font-weight:500; color:#C8A96E; letter-spacing:0.18em; text-transform:uppercase; text-align:center; margin-bottom:16px;}
+.perf-title{font-size:58px; font-weight:900; color:#0F1E2B; text-align:center; letter-spacing:-0.03em; margin-bottom:80px;}
+.row{display:flex; align-items:center; width:100%;}
+.row-flip{display:flex; flex-direction:row-reverse; align-items:center; width:100%; margin-top:100px;}
+.row-img{width:50vw; height:420px; overflow:hidden; flex-shrink:0;}
+.row-img img{width:100%; height:100%; object-fit:cover; display:block;}
+.row-text{flex:1; padding:0 100px 0 80px;}
+.row-text span{font-size:11px; font-weight:500; color:#C8A96E; letter-spacing:0.14em; text-transform:uppercase; display:block; margin-bottom:10px;}
+.row-text h3{font-size:44px; font-weight:800; color:#0F1E2B; margin-bottom:14px; letter-spacing:-0.02em; line-height:1.05;}
+.row-text p{font-size:16px; color:#6B6459; line-height:1.7; font-weight:400;}
+.row-flip .row-text{padding:0 80px 0 100px;}
+
+/* PAGE 6 - CONCLUSION */
+#conclusion{position:relative; height:100vh; background:#1C3144; overflow:hidden; scroll-margin-top:52px;}
+.con-img{position:absolute; top:0; left:0; width:50%; height:100%; z-index:5;}
+.con-img img{width:100%; height:100%; object-fit:cover; display:block; opacity:0.85;}
+.con-text{position:absolute; top:50%; right:140px; transform:translateY(-50%); z-index:10;}
+.con-text span{font-size:11px; font-weight:500; color:#C8A96E; letter-spacing:0.18em; text-transform:uppercase; display:block; margin-bottom:20px;}
+.con-text h1{font-size:148px; font-weight:900; color:#F2EFE9; line-height:0.88; letter-spacing:-0.05em; margin-bottom:28px;}
+.con-text p{font-size:36px; font-weight:300; color:rgba(242,239,233,0.7); line-height:1.25; font-style:italic;}
+.con-footer{position:absolute; bottom:60px; right:140px; font-size:13px; font-weight:400; color:#C8A96E; z-index:10; letter-spacing:0.08em;}
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="nav-box">
+            <a href="#" class="nav-logo">VOLTAX</a>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#performance">Performance</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+                <li><a href="#conclusion">Get Voltax</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: HERO -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+            <p class="hero-eyebrow">Trail System SS26</p>
+            <h1>VOLTAX</h1>
+            <h2>Assist the Climb.<br>Control the Descent.</h2>
+            <p>A new hiking system designed to support uphill movement and stabilize downhill control.</p>
+        </div>
+        <div class="hero-badge">
+            <span>Engineered for terrain</span>
+        </div>
+        <div class="hero-img">
+            <img src="voltax-boot.png" alt="Voltax boot">
+        </div>
+    </section>
+
+    <!-- PAGE 2: OVERVIEW -->
+    <section id="overview">
+        <img class="boot-kiri" src="boots-kiri.png" alt="Boot Kiri">
+        <img class="boot-kanan" src="boots-kanan.png" alt="Boot Kanan">
+        <div class="ov-text">
+            <p class="line1">The problem no one talks about</p>
+            <p class="line2">You lose it when</p>
+            <p class="line3">COMING DOWN.</p>
+            <p class="desc">Hiking uphill drains your energy. But descending shifts pressure to your ankles and knees, making every step unstable and unpredictable.</p>
+        </div>
+    </section>
+
+    <!-- PAGE 3: TECHNOLOGY -->
+    <section id="technology">
+        <div class="tech-img">
+            <img src="duo kasut.png" alt="Duo Kasut">
+        </div>
+        <div class="tech-text">
+            <p class="label">Voltax System</p>
+            <p class="line1">Take back</p>
+            <p class="line2">CONTROL</p>
+        </div>
+        <div class="tech-bottom">
+            <p class="main">Built to stabilize every step, especially when the terrain works against you.</p>
+            <p class="sub">Most critical on the way down</p>
+        </div>
+    </section>
+
+    <!-- PAGE 4: TECHNOLOGY DETAIL -->
+    <section id="technology-detail">
+        <p class="td-header">Technology</p>
+        <img class="td-img" src="kaki.png" alt="Kaki Voltax">
+
+        <div class="callout c1">
+            <div style="position:relative;">
+                <h3>Knee Link Support</h3>
+                <p>Stabilizes the lower leg during descent.</p>
+                <div class="c-line"></div>
+            </div>
+        </div>
+
+        <div class="callout c2">
+            <div style="position:relative;">
+                <h3>Energy Core + Grip</h3>
+                <p>Absorbs impact and controls traction on uneven terrain.</p>
+                <div class="c-line"></div>
+            </div>
+        </div>
+
+        <div class="callout c3">
+            <div style="position:relative;">
+                <h3>Exoskeleton Frame</h3>
+                <p>Guides movement and supports ankle stability.</p>
+                <div class="c-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 5: PERFORMANCE -->
+    <section id="performance">
+        <p class="perf-eyebrow">Built for every step</p>
+        <h2 class="perf-title">UP. AND DOWN.</h2>
+
+        <div class="row">
+            <div class="row-img"><img src="up.jpeg" alt="Uphill"></div>
+            <div class="row-text">
+                <span>01 — Ascent</span>
+                <h3>Uphill Assist</h3>
+                <p>Reduces effort by guiding forward motion so you save energy for when it matters most.</p>
+            </div>
+        </div>
+
+        <div class="row-flip">
+            <div class="row-img"><img src="down.jpeg" alt="Downhill"></div>
+            <div class="row-text">
+                <span>02 — Descent</span>
+                <h3>Downhill Control</h3>
+                <p>Stabilizes movement and prevents slipping — the part of the hike most boots ignore.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 6: CONCLUSION -->
+    <section id="conclusion" style="background-image:url('mountain.jpg'); background-size:cover; background-position:center;">
+        <div style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(15,30,43,0.55); z-index:2;"></div>
+        <div class="con-img">
+            <img src="run leg.png" alt="Run">
+        </div>
+        <div class="con-text">
+            <span>The trail system</span>
+            <h1>VOLTAX</h1>
+            <p>Control every step.<br>No matter the terrain.</p>
+        </div>
+        <p class="con-footer">Assist the climb. Control the descent.</p>
+    </section>
+
+</body>
+</html>
